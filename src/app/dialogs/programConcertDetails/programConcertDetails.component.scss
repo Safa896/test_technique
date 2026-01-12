@@ -1,0 +1,28 @@
+.dialog-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+mat-card{
+  padding: 24px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.align-center {
+  align-items: center; 
+}
+
+.label {
+  font-weight: 500;
+  min-width: 160px; 
+  color: #555;
+}
+
+.chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

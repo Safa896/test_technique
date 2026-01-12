@@ -1,0 +1,72 @@
+<mat-card class="table-card">
+
+  <div class="header">
+    <h2 class="page-title">Gestion des salles</h2>
+
+    <div class="header-actions">
+      <button matButton="filled" color="primary" (click)="showCreateEditVenueDialog(true,false)">
+        <mat-icon>add</mat-icon>
+        Créer
+      </button>
+      <app-upload></app-upload>
+
+    </div>
+  </div>
+
+
+  <div *ngIf="rooms$ | async as rooms" class="table-responsive table-container mb-5">
+    <mat-table [dataSource]="dataSource" matSort class="settlement-table" *ngIf="rooms.length > 0">
+
+      <!-- Numéro de salle -->
+      <ng-container matColumnDef="venue_number">
+        <mat-header-cell *matHeaderCellDef>Numéro de salle</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.name }}</mat-cell>
+      </ng-container>
+
+      <!-- Capacité -->
+      <ng-container matColumnDef="capacity">
+        <mat-header-cell *matHeaderCellDef>Capacité</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.capacity }}</mat-cell>
+      </ng-container>
+
+      <!-- Disponibilité -->
+      <ng-container matColumnDef="disponibility">
+        <mat-header-cell *matHeaderCellDef>Disponibilité</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.disponibility ? 'Oui' : 'Non' }}</mat-cell>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="edit" class="mat-icon-button"
+            [matTooltip]="'Modifier la salle'" [matTooltipPosition]="'below'"
+            (click)="showCreateEditVenueDialog(false,true,row)"></mat-icon>
+          <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="settings" class="mat-icon-button"
+            [matTooltip]="'Programmer un concert'" [matTooltipPosition]="'below'" (click)="programConcert(row)"></mat-icon>
+          <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" class="mat-icon-button"
+            [matTooltip]="'Voir les détails du concert'" [matTooltipPosition]="'below'" 
+            (click)="programConcertDetails(row)"></mat-icon>
+          <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="delete" class="warn-icon"
+            [matTooltip]="'Supprimer la salle'" [matTooltipPosition]="'below'" (click)="showDeleteVenueDialog(row)">
+          </mat-icon>
+        </mat-cell>
+      </ng-container>
+
+      <!-- Header & Row -->
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns" class="mat-row-style"></mat-row>
+
+    </mat-table>
+ <div *ngIf="!rooms?.length" [ngClass]="'justify-center italic mt-3'">
+      <p class="flex justify-center mt-8">
+        Jusqu'à présent, aucune salle n'a été créée.
+      </p>
+    </div>
+   
+  </div>
+
+   <!-- Paginator -->
+  <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons></mat-paginator>
+
+</mat-card>

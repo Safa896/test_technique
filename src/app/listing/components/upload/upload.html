@@ -1,0 +1,11 @@
+
+  <ng-container>
+  <button matButton="tonal" color="accent" (click)="fileInput.click()">
+    <mat-icon>upload</mat-icon>
+    Importer Excel
+  </button>
+
+  <!-- Input hidden pour le fichier -->
+  <input #fileInput type="file" accept=".xlsx,.xls" (change)="onFileChange($event)" style="display:none" />
+</ng-container>
+

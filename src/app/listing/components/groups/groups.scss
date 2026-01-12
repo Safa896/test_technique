@@ -1,0 +1,83 @@
+
+
+@use '@angular/material' as mat;
+
+
+.table-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.warn-icon {
+  color: #dc2626;
+}
+/* Styling for the settlement table */
+.settlement-table {
+  width: 96%;
+  border: 1px solid var(--mdc-outlined-text-field-label-text-color);
+  border-collapse: collapse;
+}
+
+.settlement-table mat-header-cell,
+.settlement-table mat-cell {
+  border-left: 1px solid var(--mdc-outlined-text-field-label-text-color);
+}
+
+
+.settlement-table mat-header-cell {
+  background-color: rgba(224, 242, 254, 1) !important;
+  /* Fond des en-têtes */
+  font-weight: bold;
+  /* Texte en gras pour les en-têtes */
+  text-align: left;
+  /* Alignement du texte dans les en-têtes */
+}
+
+.settlement-table mat-row,
+.settlement-table mat-header-row {
+  border-bottom: 1px solid var(--mdc-outlined-text-field-label-text-color);
+  /* Bordures entre les lignes */
+}
+
+.settlement-table mat-cell {
+  width: 345px;
+}
+
+mat-card-title{
+  margin: 24px 0 16px 16px; /* haut droite bas gauche */
+}
+.table-card {
+  margin: 20px;
+  background-color: white;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.page-title {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+.spacer {
+  flex: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+

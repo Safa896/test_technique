@@ -1,0 +1,79 @@
+<ng-container>
+  <form [formGroup]="form" novalidate (ngSubmit)="programConcert()">
+    <div mat-dialog-content class="dialog-content" class="max-w-md">
+      <div class="flex flex-col justify-center">
+        <h2 class="dialog-title">
+
+          Programmer un concert
+        </h2>
+        <div class="form-container">
+          <mat-form-field appearance="outline">
+            <mat-label>Nom du concert</mat-label>
+            <input matInput type="text" formControlName="title">
+            <mat-error *ngIf="form.get('title')?.hasError('required')">
+              Ce champ est requis
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="programmedDate">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="form.get('programmedDate')?.hasError('required')">
+              Ce champ est requis
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Heure de début</mat-label>
+            <input matInput type="text" placeholder="hh:mm" formControlName="startTime">
+
+            <mat-error *ngIf="form.get('startTime')?.hasError('required')">
+              Ce champ est requis
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Heure de fin</mat-label>
+            <input matInput type="text" placeholder="hh:mm" formControlName="endTime">
+
+            <mat-error *ngIf="form.get('endTime')?.hasError('required')">
+              Ce champ est requis
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Salle</mat-label>
+            <input matInput readOnly type="text" formControlName="salle">
+
+
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline">
+            
+              <mat-label>Groupe musicaux</mat-label>
+              <mat-select formControlName="music_group" multiple>
+                <mat-option *ngFor="let group of musicGroups$ | async" [value]="group.id">
+                  <mat-checkbox [checked]="isSelected(group.id)" (change)="onCheckboxChange($event, group.id)">
+                    {{ group.name }}
+                  </mat-checkbox>
+                </mat-option>
+              </mat-select>
+
+              <mat-error *ngIf="form.get('disponibility')?.hasError('required')">
+                Ce champ est requis
+              </mat-error>
+            </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="dialog-actions flex flex-row justify-between items-center">
+      <app-warn-raised-button (buttonAction)="closeDialog()"></app-warn-raised-button>
+      <app-primary-raised-button (buttonAction)="programConcert()" [buttonIcon]="'mat_outline:done'"
+        [buttonLabel]="'Confirmer'">
+      </app-primary-raised-button>
+    </div>
+  </form>
+</ng-container>

@@ -1,0 +1,67 @@
+<ng-container *ngIf="concert$ | async as concert">
+  <!-- Check if the concert object is empty -->
+  <mat-card class="max-w-md mx-auto">
+    <!-- Titre -->
+    <div class="flex flex-col justify-center mb-4">
+      <h2 class="dialog-title text-center">
+        Détails du concert
+      </h2>
+    </div>
+
+    <!-- Contenu -->
+    <mat-card-content class="dialog-content">
+      <div class="detail-row">
+        <span class="label">Nom du concert</span>
+        <span class="value">{{ concert[0]?.title }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Date</span>
+        <span class="value">
+          {{ concert[0]?.date | date:'dd/MM/yyyy' }}
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Heure de début</span>
+        <span class="value">{{ concert[0]?.startTime | date:'hh:mm' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Heure de fin</span>
+        <span class="value">{{ concert[0]?.endTime | date:'hh:mm' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Salle</span>
+        <span class="value">{{ concert[0]?.hall?.name }}</span>
+      </div>
+
+      <div class="detail-row align-center">
+        <span class="label">Groupes musicaux</span>
+        <mat-chip-set class="chips-container">
+          <mat-chip *ngFor="let group of concert[0]?.groups">
+            {{ group.name }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+    </mat-card-content>
+
+    <!-- Actions -->
+    <mat-card-actions class="flex justify-end">
+      <app-warn-raised-button [isCloseButton]="true" (buttonAction)="closeDialog()"></app-warn-raised-button>
+    </mat-card-actions>
+  </mat-card>
+</ng-container>
+
+<!-- Fallback template for no concert -->
+<ng-template #noConcert>
+  <mat-card class="max-w-md mx-auto">
+    <mat-card-content class="dialog-content">
+      <p>Aucun concert trouvé pour le moment.</p>
+    </mat-card-content>
+    <mat-card-actions class="flex justify-end">
+      <app-warn-raised-button [isCloseButton]="true" (buttonAction)="closeDialog()"></app-warn-raised-button>
+    </mat-card-actions>
+  </mat-card>
+</ng-template>

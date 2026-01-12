@@ -1,0 +1,49 @@
+<ng-container>
+  <form [formGroup]="form" novalidate (ngSubmit)="createEditVenue()">
+    <div mat-dialog-content class="dialog-content" class="max-w-md">
+      <div class="flex flex-col justify-center">
+        <h2 class="dialog-title">
+
+          <span *ngIf="canEdit">Modification salle </span>
+          <span *ngIf="canCreate">Création salle</span>
+        </h2>
+        <div class="form-container">
+          <mat-form-field appearance="outline">
+            <mat-label>Numéro de salle</mat-label>
+            <input matInput type="text" formControlName="name">
+            <mat-error *ngIf="form.get('name')?.hasError('required')">
+      Ce champ est requis
+    </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Capacité</mat-label>
+            <input matInput type="number" formControlName="capacity">
+            <mat-error *ngIf="form.get('capacity')?.hasError('required')">
+      Ce champ est requis
+    </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Disponibilité</mat-label>
+            <mat-select formControlName="disponibility">
+              <mat-option [value]="IS_AVAILABLE">Oui</mat-option>
+              <mat-option [value]="IS_NOT_AVAILABLE">Non</mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('disponibility')?.hasError('required')">
+      Ce champ est requis
+    </mat-error>
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="dialog-actions flex flex-row justify-between items-center">
+      <app-warn-raised-button (buttonAction)="closeDialog()"></app-warn-raised-button>
+      <app-primary-raised-button (buttonAction)="createEditVenue()" [buttonIcon]="'mat_outline:done'"
+        [buttonLabel]="'Confirmer'">
+      </app-primary-raised-button>
+    </div>
+  </form>
+</ng-container>
